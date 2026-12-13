@@ -1,5 +1,7 @@
 # Gating graph — draft for review
 
+> **Superseded.** Kept as review history. The current rules, order and names are in [World and progression](../gdd_04_world_and_progression.md), which takes precedence over this draft.
+
 A draft of the progression graph rewritten for the fixed order and the other decisions in `reviews/DECISIONS.md`. It is a proposal for you to check, not a decision. Items marked **[assistant]** are my suggestions to fill gaps, and items marked **[open]** need a decision. `gdd.txt` is unchanged.
 
 ## Rules (from your decisions)
