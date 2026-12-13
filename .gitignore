@@ -1,0 +1,27 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+reports/**/raw/
+.claude/worktrees/
+Builds/
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Unreal Engine (StarsongMaiden3D)
+StarsongMaiden3D/Binaries/
+StarsongMaiden3D/Intermediate/
+StarsongMaiden3D/Saved/
+StarsongMaiden3D/DerivedDataCache/
+StarsongMaiden3D/Plugins/*/Binaries/
+StarsongMaiden3D/Plugins/*/Intermediate/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+*.suo

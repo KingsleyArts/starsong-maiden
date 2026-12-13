@@ -1,0 +1,360 @@
+{
+  "meta": {
+    "source_files": ["systems-designer.md", "narrative-critic.md", "player-psychologist.md", "feasibility-lead.md", "adversarial-qa.md", "business-analyst.md", "SYNTHESIS.md"],
+    "document_reviewed": "Starsong Maiden GDD (gdd.txt); title not stated in review files",
+    "reviewers": [
+      {"id": "SD", "name": "systems-designer", "display_name": "Systems Designer"},
+      {"id": "NC", "name": "narrative-critic", "display_name": "Narrative Critic"},
+      {"id": "PP", "name": "player-psychologist", "display_name": "Player Psychologist"},
+      {"id": "FL", "name": "feasibility-lead", "display_name": "Technical Feasibility Lead"},
+      {"id": "QA", "name": "adversarial-qa", "display_name": "Adversarial QA"},
+      {"id": "BA", "name": "business-analyst", "display_name": "Production/Business Analyst"}
+    ],
+    "review_date_note": "No review date appears in the review files."
+  },
+
+  "findings": [
+    {
+      "reviewer": "systems-designer", "finding_id": "F1",
+      "title": "No resource, health or economy layer exists, yet the doc relies on one",
+      "description": "The GDD never defines health, healing, damage values, an ability resource (mana, cooldown, ammo), keys or currency. Several systems already assume one. Without it, the 'satisfying combat' pillar, the armor buffs and the element-swap loop cannot be balanced or greyboxed. The village 'visible fix' and 'worth revisiting' have no mechanical payoff, so there are no sinks or rewards outside dungeon unlocks. The first production step is a Phaser greybox for 'combat feel', but the doc gives it no numbers to test.",
+      "severity": "BLOCKING",
+      "source_reference": "Helm buff 'Longer ability duration or lower cost' (assumes duration and cost); Pillar 1 'every element ability usable in a fight'; planning tool 'tracks small keys' but no key economy in dungeon table; village visible fix; production step 1 Phaser greybox."
+    },
+    {
+      "reviewer": "systems-designer", "finding_id": "F2",
+      "title": "The weakness chain cannot reward Act 2 order as written",
+      "description": "The doc says free-order Act 2 rewards the player's chosen order via a weakness chain. In Act 2 the player holds only Storm Ward, a shield and redirect ability rather than an offensive element, so the first Act 2 boss cannot be hit with any weakness element. Only the second and third bosses can see the effect, and the third cannot be 'chosen' in any meaningful sense. The chain is also explicitly TBD. Act 2 abilities never open another Act 2 dungeon, so abilities earned mid-Act 2 have no dungeon-side use until Act 3. The order choice has little mechanical weight beyond the bosses.",
+      "severity": "MAJOR",
+      "source_reference": "'Weakness chain: each beast takes extra damage from one other element... The exact chain is TBD.'; Act gating rule 2 'Each needs only Storm Ward'; base kit: bow 'carries element arrows once unlocked'."
+    },
+    {
+      "reviewer": "systems-designer", "finding_id": "F3",
+      "title": "The Act 3 branch lock is a sequencing rule, not a choice, and the geography contradicts the gating",
+      "description": "Act 4 requires both Act 3 abilities and the lock only holds until both of its dungeons are cleared, so every player ends in an identical state and only order varies. The doc pitches it as a story-significant choice and budgets a validation matrix ('2 branch orders') without defining any differing consequence, reward or difficulty between A and B. The Ferry Relay 'connects the Flooded Mill and the Tide Observatory on opposite sides of the map', yet both sit in the South lowlands (Branch B), and a ferry route through Branch B could undermine the lock. The Old Mine is open-questioned as reachable 'near the Storm Observatory', implying a path into Branch A before the lock is chosen.",
+      "severity": "MAJOR",
+      "source_reference": "Act gating rules 3 and 4; Act beat 3; Travel section; valley table; open questions on highland lock blocking the Old Mine path and fixed or free order inside Act 3 branches."
+    },
+    {
+      "reviewer": "systems-designer", "finding_id": "F4",
+      "title": "Dungeon distribution is lopsided and the 8 to 12 hour length is unsupported",
+      "description": "Unlock cadence is Act 1 with 1 dungeon and 1 ability, Act 2 with 3 and 3, Act 3 with 4 dungeons but only 2 abilities, Act 4 with 2 dungeons and 0 abilities. Act 3 holds 40 percent of the dungeons and yields the fewest new verbs per hour, since two of its four are small armor dungeons with no ability reward. No pacing target is set for 7 full boss fights plus 7 mini-bosses plus 3 small-dungeon mini-bosses. The 8 to 12 hour figure is an 'estimate, to confirm in greybox', but the greybox covers only the Storm Observatory, a single dungeon that cannot validate Act 3 and 4 balance.",
+      "severity": "MAJOR",
+      "source_reference": "'Length: 8 to 12 hours (estimate, to confirm in greybox)'; dungeon table rows 1 to 10; Act 4 has no ability reward; Heart Observatory mini-boss 'None'."
+    },
+    {
+      "reviewer": "systems-designer", "finding_id": "F5",
+      "title": "The scope-cut ladder breaks the progression gates it claims to preserve",
+      "description": "Cut 3 ('Cut Act 3 to one beast per branch, keeping the small dungeons') is ambiguous. Each branch already has one beast (Frost Lynx; Tide Serpent), so the cut is either a no-op or removes an Act 3 observatory and its ability, which would break gate 4 and the Flora fight. Cut 1 moves the Legs armor to the overworld but the gating text does not say which ability would gate it. Cut 2 shrinks dungeons that are already small. 'The act structure stays intact at every step' is not checked. Separately, the Stone Observatory sits in the Southeast alongside the Fallen Bridge, but the bridge is rebuilt by clearing that observatory. The open question on how Rhea first reaches the Stone Observatory confirms the reachability loop is unresolved, so the softlock check cannot yet pass.",
+      "severity": "MAJOR",
+      "source_reference": "Production plan 'Scope cuts, in order'; Act gating rule 4; dungeon table row 4 ('Rebuilds the Fallen Bridge'); valley table (Southeast); open questions list."
+    },
+
+    {
+      "reviewer": "narrative-critic", "finding_id": "F1",
+      "title": "The story promises a friendship, but the warden has no structural presence and her central beats are open questions",
+      "description": "The STORY section says the story is a friendship between Rhea and the valley's warden, but the doc does not build it. The warden is 'Name TBD'. She appears in the act beats only twice (Act 2 end 'the truth about the warden coming out'; Act 4 'fix the heart observatory together'); Acts 1 and 3 have no warden beat. Open questions omit facts the arc depends on: whether the warden knows the beasts are suffering (sympathetic or culpable), and why Rhea kept her magic quiet at home (Act 1 beat has no stakes). The doc promises 'a few characters worth revisiting' per village but lists none. An emotional spine is set up with only a plot skeleton around it.",
+      "severity": "BLOCKING",
+      "source_reference": "STORY section; 'Name TBD'; Act 2 and Act 4 beats; Open story questions; village characters."
+    },
+    {
+      "reviewer": "narrative-critic", "finding_id": "F2",
+      "title": "The 'truth about the warden' reveal is already disclosed, and the reconciliation contradicts the final boss fight",
+      "description": "The Pitch says 'Someone has restarted the valley's old observatories' (mystery), but the Conflict paragraph states the warden restarted them and gives her motive, so the Act 2 reveal has nothing left to reveal. Act 4 says Rhea and the warden fix the heart observatory 'together', but in the Mother Flora section Phase 1 has 'the warden runs the machine' while Rhea fights corrupted Flora, and Phase 2 is 'the overload'. It is never said whether this is defiance, a tragic mistake, or cooperation. Her stated problem ('another bad winter would cut off the outlying villages') has no resolution; the Resolution line addresses the beasts only.",
+      "severity": "MAJOR",
+      "source_reference": "Pitch; Conflict paragraph; Act 2 and Act 4 beats; Mother Flora section; Resolution line."
+    },
+    {
+      "reviewer": "narrative-critic", "finding_id": "F3",
+      "title": "The Act 3 'choice' has a hollow story justification",
+      "description": "The doc says the branch lock needs 'a story reason: choosing which region's villages to help first', but Act 4 requires both branches and the Ending needs 'the people Rhea helped able to attend'. The player must help both regions, so nothing is chosen and no village is abandoned. The lock is a sequencing device with a moral label. Story and gating were not designed together (story seems fitted around structure 'carried over from the original collaboration'). Nothing says what the waiting region experiences, so the choice has no emotional cost.",
+      "severity": "MAJOR",
+      "source_reference": "Branch lock 'story reason' text; Act 4 gate 'needs both Act 3 abilities'; Ending; 'carried over from the original collaboration'."
+    },
+    {
+      "reviewer": "narrative-critic", "finding_id": "F4",
+      "title": "The ending and the festival stakes drain urgency",
+      "description": "The festival is the deadline (the stag 'never arrives'; 'the river cuts off the only road out'), yet Rhea frees the stag in Act 1 and the Ending payoff ('the freed storm stag lights the lanterns') is deferred through nine more dungeons with no reason given. 'One festival season' implies a clock but nothing applies time pressure to an 8-12 hour game. Beasts are 'Victims, not villains' yet six of seven observatory boss fights are against them with no framing; the Act 1 stag boss has no stated rationale. Mother Flora does not appear until Act 4 and is not foreshadowed. 'The wider Anamnesis cosmology' is an open hook from outside this project.",
+      "severity": "MAJOR",
+      "source_reference": "Pitch and premise; Ending; 'Victims, not villains'; Mother Flora section ('The observatories were first built to work alongside her'); Setting open question."
+    },
+    {
+      "reviewer": "narrative-critic", "finding_id": "F5",
+      "title": "Pillar 2 and 'a simple story told through what the player can do' are not supported by the story actually written",
+      "description": "Overview and Pillar 2 say the story moves when Rhea can do something new. Every emotional beat is interpersonal and needs dialogue, and the doc gives no mapping from any ability (Storm Ward, Flame Arrow, Gust Step, Quake Strike, Rime Bolt, Current Call) to a story beat. The 'World fix' column is plot-neutral. Act 2 is free-order but the doc never says how the story or the end-of-Act-2 reveal reads in any order. The Warden's Workshop ('Gives the warden her tools back') is the one dungeon paying off the warden relationship, yet it is optional and first in the scope cuts, contradicting 'The act structure stays intact at every step'.",
+      "severity": "MAJOR",
+      "source_reference": "Overview; Pillar 2; 'World fix' column; Warden's Workshop; scope cut 1."
+    },
+
+    {
+      "reviewer": "player-psychologist", "finding_id": "F1",
+      "title": "The first hour is undefined, and the opening asks a lot of a new player",
+      "description": "Act 1 is a full observatory dungeon with a base kit of five verbs (halberd combo, block/parry, bow, dodge, element swap). The doc never says how these are taught, nor what the player does in the first minutes. Shield, bow and dodge are upgraded or transformed right after Act 1, so the player learns a kit that is about to change. Risk: players quit in the first hour at a dungeon with no ramp; parry timing and dodge recovery are skill-based and need practice space.",
+      "severity": "MAJOR",
+      "source_reference": "'Rhea's base kit' table; Act beat 1; Act gating rule 1; Production Plan greyboxes only the Storm Observatory as a combat-feel test, not a teaching sequence."
+    },
+    {
+      "reviewer": "player-psychologist", "finding_id": "F2",
+      "title": "The Act 3 branch lock is a high-regret choice made with no information",
+      "description": "Starting one branch locks the other until both of its dungeons are cleared, chosen on story grounds. Nothing gives the player a basis to prefer one region; players read a lock as 'I may be missing content'. Whether the lock can be undone is vague. Signposting is a requirement with no content, and the player has not met the two regions' villages, so the choice is arbitrary at commitment. Inner-branch order (fixed or free) is also open.",
+      "severity": "MAJOR",
+      "source_reference": "Act gating rule 3; 'The branch lock must be clearly signposted before the player commits'; open question on inner branch order; Act 3 beat 3."
+    },
+    {
+      "reviewer": "player-psychologist", "finding_id": "F3",
+      "title": "The Act 2 free-order choice has no guidance, and its payoff is delayed",
+      "description": "Three dungeons can be done in any order; the only incentive is a weakness chain that is TBD. Difficulty balance across six orderings and steering for lost players are unaddressed. Act 2 abilities 'never' open another Act 2 dungeon; their rewards are overworld areas and optional armor, so each new ability has no immediate use. Players who do not backtrack may miss the payoff of the abilities they earned.",
+      "severity": "MAJOR",
+      "source_reference": "Act gating rule 2; 'Weakness chain... TBD'; Optional armor section ('None are required'); Travel section and quick-travel open question."
+    },
+    {
+      "reviewer": "player-psychologist", "finding_id": "F4",
+      "title": "The critical path has unresolved holes that would leave players stuck",
+      "description": "Open questions admit the doc does not say how the player reaches the Stone Observatory (an Act 2 dungeon) or how the highland lock affects the Old Mine path. No hint system, objective marker or in-world guidance appears. The map is 'smaller than it suggests' but no landmarks or navigation aids are listed. The planning tool checks softlocks but not player-facing wayfinding.",
+      "severity": "MAJOR",
+      "source_reference": "Open questions: Fallen Bridge and Stone Observatory access; highland lock and Old Mine path; quick travel method; planning tool validation section."
+    },
+    {
+      "reviewer": "player-psychologist", "finding_id": "F5",
+      "title": "Repetition fatigue is likely, and the emotional hook is thin",
+      "description": "Seven observatories share one architectural family tinted by element, and all their mini-bosses are one Sentinel rig with palette swaps, so the main dungeon beat repeats seven times with a recolor as the main variety. Pillar 3 relies on 'one or two' village characters worth coming back to but gives no reason or reward for returning. Emotional pull depends on the warden story whose key facts are open. Mitigation noted: unique small-dungeon mini-bosses and element abilities in puzzles offer some variety.",
+      "severity": "MINOR",
+      "source_reference": "Production notes (shared Sentinel rig); Art section ('one architectural family... tinted by element'); Pillar 3; Open story questions."
+    },
+
+    {
+      "reviewer": "feasibility-lead", "finding_id": "F1",
+      "title": "Content volume is sized for a studio, and the document has no schedule",
+      "description": "Scope is 10 dungeons, 7 full boss fights plus 3 unique mini-bosses, a 2-phase final boss, 3D anime characters, modular armor, village content and a custom shader and rig pipeline, for one developer plus a writing collaborator. No milestone, duration or budget appears. Every beast has a different body plan (stag, boar, falcon, tortoise, lynx, serpent) needing its own rig, animation set and boss pattern; Flora adds a tentacle form and a giant form. That is roughly 11 bespoke combat rigs before environment art, unacknowledged. Production start depends on 'Blessed Company ships' with no date.",
+      "severity": "BLOCKING",
+      "source_reference": "'Team | Solo dev, plus a writing collaborator'; dungeon table (10 rows); 'Starsong Maiden starts after Blessed Company ships'; '8 to 12 hours (estimate, to confirm in greybox)'."
+    },
+    {
+      "reviewer": "feasibility-lead", "finding_id": "F2",
+      "title": "The cut list does not reduce the work that drives risk, and cut 3 contradicts the gating rules",
+      "description": "The cuts remove optional or small content only; art, rigs, the shader pipeline and the engine rebuild are untouched. Cut 3 ('Cut Act 3 to one beast per branch, keeping the small dungeons') does nothing read literally, since each branch already has one beast; if it drops a beast it breaks 'needs both Act 3 abilities' and Pillar 1. 'The act structure stays intact at every step' cannot be honored by cut 3. After all cuts the game is still 9 or 8 dungeons. No cut covers the 4 bespoke small-dungeon mini-bosses, the armor system or the 2-phase final boss. The header's '2 to 3 smaller dungeons' conflicts with 3 small dungeons in the table.",
+      "severity": "BLOCKING",
+      "source_reference": "Scope cuts 1-3; Act 4 gate; Pillar 1; Scope row in header table."
+    },
+    {
+      "reviewer": "feasibility-lead", "finding_id": "F3",
+      "title": "Phaser greybox followed by a 3D engine rebuild is throwaway work, and the engine is still undecided",
+      "description": "Combat feel is Pillar 1 yet is validated in Phaser (2D HTML5) while the shipped game is 3D with 3D hitboxes, camera and dodge frames. Nothing says what carries over. Unity or Unreal is TBD, 3D vs 2.5D is open, and the engine is locked at step 4 after 'Redesign Rhea' at step 3. All combat code, ability gates and enemy AI are rewritten after the greybox. Framework choice affects shader strategy, rig export (Auto-Rig Pro) and camera. Step 1 depends on updating an in-house planning tool with no stated effort.",
+      "severity": "MAJOR",
+      "source_reference": "'Gameplay is prototyped in Phaser first, then built in a 3D engine'; 'Unity or Unreal (TBD)'; production steps 1-5."
+    },
+    {
+      "reviewer": "feasibility-lead", "finding_id": "F4",
+      "title": "Art pipeline dependencies run in the wrong order, and reuse is unproven",
+      "description": "Rhea's design, the outfit shader, armor meshes and the Sentinel rig depend on each other, but the plan redesigns Rhea mid-stream and treats old-asset reuse as an assumption. A redesign after rig and shader exist invalidates weight paint, armor fit and mask UVs. Four armor pieces on a rig each affecting the outfit mask is an unverified layered-mesh problem. The color-mask shader must cover pale green and yellow on an anime shading model, untested. Nothing is scheduled to test reuse before it is relied on.",
+      "severity": "MAJOR",
+      "source_reference": "Step 3 'Redesign Rhea while the greybox shows what she needs in combat'; 'armor pieces are modular meshes on Rhea's rig'; 'SDF face shading... To be tested'; characters 4 years old."
+    },
+    {
+      "reviewer": "feasibility-lead", "finding_id": "F5",
+      "title": "Unresolved progression and combat-system questions sit under the softlock validator and boss tuning",
+      "description": "Open items determine the validity of the gating graph and combat design while the doc calls the structure locked: Fallen Bridge and Stone Observatory access, Old Mine path blocked by highland lock, inner-branch order, weakness chain. The validation count '6 Act 2 orders times 2 branch orders, plus any order allowed inside a branch' cannot be computed until these are answered. The Ferry Relay 'opposite sides of the map' contradicts the region table (both South lowlands). The Helm buff 'lower cost' implies an undefined resource system. A weakness chain is a 6x6 balance matrix and each ability is three design surfaces (combat, puzzle, overworld).",
+      "severity": "MAJOR",
+      "source_reference": "Open design questions; validation section; Travel section Ferry Relay; Helm buff."
+    },
+
+    {
+      "reviewer": "adversarial-qa", "finding_id": "F1",
+      "title": "Stone Observatory access is circular, and it breaks the 'free order' Act 2 promise",
+      "description": "The Stone Observatory (#4) world fix is 'Rebuilds the Fallen Bridge', and the valley table puts both in the Southeast. The open question admits nobody knows how Rhea first reaches it. If the bridge must be crossed to reach the observatory, the reward is its own prerequisite and the player is hard-blocked; otherwise the bridge fix is cosmetic. Any route using Flame Arrow, Gust Step or Quake Strike breaks the Act 2 rule; a Storm-Ward-only route needs an undefined path. The planning tool's softlock check ('6 Act 2 orders') cannot pass.",
+      "severity": "BLOCKING",
+      "source_reference": "Act gating rule 2; Dungeons table row 4; Valley table Southeast row; Open design question 4."
+    },
+    {
+      "reviewer": "adversarial-qa", "finding_id": "F2",
+      "title": "The Ferry Relay and the river contradict each other in geography and in time",
+      "description": "Travel says the Ferry Relay connects the Flooded Mill and Tide Observatory 'on opposite sides of the map' but the valley table puts both in the South lowlands (Branch B). The Ferry Relay is fixed in Act 1 and makes the river 'the main lowlands route', but clearing the Tide Observatory (#8) 'Lowers the river off the road out', so the main route is possibly dead; nothing says if the ferry needs a high river. The premise says the river 'cuts off the only road out' and nothing says what reopens the road besides Tide.",
+      "severity": "MAJOR",
+      "source_reference": "Travel bullet 2; Valley table South lowlands row; Dungeons table row 8; Story ending."
+    },
+    {
+      "reviewer": "adversarial-qa", "finding_id": "F3",
+      "title": "The branch lock has holes, and the Old Mine can be reached out of sequence",
+      "description": "Four defects. Early access: the Old Mine (Branch A, Act 3) is reachable from the Act 1 area, skipping the commitment and granting body armor early. Lock release: 'starting' a branch is never defined and inner order is undecided. Armor is no longer optional: the Old Mine and Flooded Mill are required to clear a branch and their guaranteed rewards are body and arms armor, contradicting 'None are required'. Missing reward logic: the small dungeons have no beast or ability yet act as lock conditions.",
+      "severity": "MAJOR",
+      "source_reference": "Act gating rule 3; signposting line; Open questions 3 and 5; Optional armor section; Dungeons table rows 5 and 7."
+    },
+    {
+      "reviewer": "adversarial-qa", "finding_id": "F4",
+      "title": "The scope cut list contradicts itself and the story's dependencies",
+      "description": "Cut 3 is a no-op (each branch already has one beast) or silently deletes a beast, which would break the six-element kit, the Act 4 requirement and the Flora fight, and conflict with the '6 beasts' scope row. Cut 1 drops the Warden's Workshop ('Gives the warden her tools back') while Flora Phase 1 has the warden 'run the machine', so nothing carries that beat. Cut 2 shrinks small dungeons the branch lock depends on, unchecked against 'The act structure stays intact at every step'.",
+      "severity": "MAJOR",
+      "source_reference": "Scope cuts in order; Dungeons table rows 5, 7, 9; Mother Flora section."
+    },
+    {
+      "reviewer": "adversarial-qa", "finding_id": "F5",
+      "title": "The ability and element-swap rules cannot all be true at once",
+      "description": "Gust Step (a permanent dodge upgrade) has no swap rule: lost on swapping off Wind? Does it stack with Legs armor 'Longer dodge'? Storm Ward replaces the base shield after Act 1; is it base-kit or swappable, and does parry change with element? Pillar 1 fails: Current Call and Rime Bolt have no stated combat use and weakness is TBD. The Helm buff modifies a duration or cost that no ability has. The weakness chain is undefined, and the player starts Act 2 with only lightning; unclear whether Act 2 bosses are tuned for first- or last-picked order.",
+      "severity": "MAJOR",
+      "source_reference": "Base kit table; Element abilities table; Pillar 1; Weakness chain paragraph; Optional armor table."
+    },
+
+    {
+      "reviewer": "business-analyst", "finding_id": "F1",
+      "title": "Scope is sized for a studio, not 'solo dev plus a writing collaborator'",
+      "description": "The deliverable is a 10-dungeon, 6-beast, fully 3D anime action-adventure with a two-phase final boss, modular per-element dungeon kits, a custom rig and shader pipeline, and a Phaser-then-Unity/Unreal double build, with one developer covering art, rigging, animation, combat, level design and porting. No schedule, person-month estimate or budget. Length is an unvalidated estimate, and start depends on another unfinished project (Blessed Company). The header scope line (2 to 3 small dungeons plus 1 final) disagrees with the table (7 observatories and 3 small dungeons); neither is priced.",
+      "severity": "BLOCKING",
+      "source_reference": "Header table ('Team', 'Scope'); Dungeons section; production plan step 6; 'after Blessed Company ships'."
+    },
+    {
+      "reviewer": "business-analyst", "finding_id": "F2",
+      "title": "The scope cuts do not cut enough, and the last one breaks the game's own spine",
+      "description": "After all cuts the game still has 7 to 8 dungeons, the full 3D art pipeline and two engines. Cut 3 ('one beast per branch') conflicts with the Heart Observatory gate needing both Act 3 abilities (Rime Bolt, Current Call), and the Ferry Relay and Tide Observatory both feed Branch B. The doc never says how Act 4 gating survives. The cuts never touch the biggest cost drivers: bespoke 3D characters, the engine port and the Flora giant-form fight.",
+      "severity": "MAJOR",
+      "source_reference": "'Scope cuts, in order' 1-3; Act gating rule 4; Dungeon table rows 5-8."
+    },
+    {
+      "reviewer": "business-analyst", "finding_id": "F3",
+      "title": "Several features are decorative, and the document is stretched across multiple games",
+      "description": "The core is Zelda-style dungeons, Mega Man X-style unlocks and combat. Optional armor costs four meshes, four buffs and two small dungeons (about 20% of dungeon count); the Warden's Workshop is also pure armor. Village characters have no system, schedule or budget. The friendship story with branching moral choice is a second genre layer. Pillar 4 and the outfit shader are cheap and earn their place. The pitch blends Zelda-like, Mega Man X, magical-girl dress-up, gear collection and village-relationship story with no feature ranked as protected.",
+      "severity": "MAJOR",
+      "source_reference": "Pillars 1-4; Optional armor section; Dungeon table rows 5, 7, 9; Characters table."
+    },
+    {
+      "reviewer": "business-analyst", "finding_id": "F4",
+      "title": "No audience, comparables, or market position, and the positioning is internally contradicted",
+      "description": "No target player, comparables beyond 'Zelda-like' and 'Mega Man X-style', price, differentiator or release window. Dated Dec 2026 in a crowded Steam Zelda-like category; the only hook is 3D anime art, itself unsettled (3D or 2.5D; Unity vs Unreal). 'Old-school Zelda-like' with 'modern 3D anime look' and 'magical girl' appeal to different audiences. 'PC (Steam) first' gives no input scheme, demo or wishlist plan, or localization plan. The Overview calls the story 'simple' while the Story section carries a cosmology question, a hidden-identity secret and a moral conflict.",
+      "severity": "MAJOR",
+      "source_reference": "Overview; Header table (Genre, Platform); Open story questions ('Anamnesis'); no audience section."
+    },
+    {
+      "reviewer": "business-analyst", "finding_id": "F5",
+      "title": "Inherited assets and dependencies are unpriced, and the validation path does not test the real risk",
+      "description": "The plan leans on a four-year-old 'original collaboration', the 'Sera pipeline', 'Blessed Company' and the 'Anamnesis cosmology' with no statement of ownership, collaborator involvement or reuse risk; reuse is 'To be tested'. The 2D Phaser greybox of the opener validates neither 3D camera and combat feel nor the ability-unlock loop. The engine decision comes at step 4 after the greybox and Rhea redesign. The step 5 vertical slice, the first real cost commitment, has no go/no-go criteria; no milestone, funding or kill criteria exist.",
+      "severity": "MAJOR",
+      "source_reference": "Art section ('Reuse from current work... To be tested'); 'carried over from the original collaboration'; Production plan steps 2-5."
+    }
+  ],
+
+  "round2_engagement": [
+    {"reviewer": "systems-designer", "colleagues_engaged": ["adversarial-qa", "player-psychologist", "narrative-critic", "feasibility-lead", "business-analyst"], "conflicts_count": 3, "connections_count": 3, "revisions_count": 3},
+    {"reviewer": "narrative-critic", "colleagues_engaged": ["business-analyst", "systems-designer", "player-psychologist", "adversarial-qa", "feasibility-lead"], "conflicts_count": 3, "connections_count": 4, "revisions_count": 4},
+    {"reviewer": "player-psychologist", "colleagues_engaged": ["business-analyst", "systems-designer", "adversarial-qa", "narrative-critic", "feasibility-lead"], "conflicts_count": 2, "connections_count": 4, "revisions_count": 4},
+    {"reviewer": "feasibility-lead", "colleagues_engaged": ["business-analyst", "player-psychologist", "narrative-critic", "systems-designer", "adversarial-qa"], "conflicts_count": 3, "connections_count": 4, "revisions_count": 3},
+    {"reviewer": "adversarial-qa", "colleagues_engaged": ["player-psychologist", "systems-designer", "narrative-critic", "feasibility-lead", "business-analyst"], "conflicts_count": 3, "connections_count": 3, "revisions_count": 2},
+    {"reviewer": "business-analyst", "colleagues_engaged": ["systems-designer", "narrative-critic", "player-psychologist", "feasibility-lead", "adversarial-qa"], "conflicts_count": 3, "connections_count": 4, "revisions_count": 3}
+  ],
+
+  "round2_conflicts": [
+    {"raised_by": "systems-designer", "versus": "adversarial-qa", "own_finding": "F5", "their_finding": "F1", "disagreement": "SD had folded the bridge loop into a MAJOR scope-cut finding. Concedes QA is right that it deserves its own slot and is BLOCKING: gating rule 2 makes Act 2 free order, and an undefined route to the Stone Observatory makes the 6-order softlock matrix uncomputable.", "kind": "concession"},
+    {"raised_by": "systems-designer", "versus": "player-psychologist", "own_finding": "F2", "their_finding": "F3", "disagreement": "PP treats the weakness chain as a missing incentive that signposting could fix. SD argues it is a structural reward defect: the first Act 2 boss cannot be hit with any weakness because the player holds only Storm Ward, so wayfinding only helps players find a choice with no payoff.", "kind": "dispute"},
+    {"raised_by": "systems-designer", "versus": "narrative-critic", "own_finding": "F3", "their_finding": "F3", "disagreement": "Agree the branch choice is hollow, but SD says the fix must land mechanically: asymmetric consequence (reward timing, difficulty, world state) or drop the lock as a mechanic. A narrative-only patch leaves an empty system.", "kind": "dispute"},
+    {"raised_by": "narrative-critic", "versus": "business-analyst", "own_finding": "F1", "their_finding": "F3", "disagreement": "BA treats village characters and friendship story as decorative, protectable cuts. NC says the friendship is the GDD's stated spine and Act 4 and Flora depend on it; village characters are unfunded, which supports that the doc promises emotional content it never budgets.", "kind": "dispute"},
+    {"raised_by": "narrative-critic", "versus": "systems-designer", "own_finding": "F3", "their_finding": "F3", "disagreement": "SD wants differing rewards or difficulty between branches. NC says narrative comes first: name what the waiting region suffers, then decide whether mechanical differences are needed; differing rewards on an empty story reason add balance work and leave the choice hollow.", "kind": "dispute"},
+    {"raised_by": "narrative-critic", "versus": "player-psychologist", "own_finding": "F1, F2", "their_finding": "F5", "disagreement": "PP rates the thin emotional hook MINOR under repetition fatigue. NC argues the friendship is the non-mechanical mitigation for that fatigue and is currently missing, so it should not be MINOR.", "kind": "dispute"},
+    {"raised_by": "player-psychologist", "versus": "business-analyst", "own_finding": "F3, F5", "their_finding": "F3", "disagreement": "BA calls armor and village characters cut candidates. PP says armor and overworld rewards are the only use of Act 2 abilities, and village characters are the only emotional reason to care in seven near-identical observatories. PP would cut armor variety (four buffs) before the reason to revisit villages.", "kind": "dispute"},
+    {"raised_by": "player-psychologist", "versus": "systems-designer", "own_finding": "F2", "their_finding": "F3", "disagreement": "SD wants branches to differ in reward or difficulty. PP says a meaningful choice with no information yields more regret; if branches stay equivalent, frame the lock as an explicit route ('A then B') with in-world signposting. Board should settle choice vs route.", "kind": "dispute"},
+    {"raised_by": "feasibility-lead", "versus": "business-analyst", "own_finding": "F2", "their_finding": "F3", "disagreement": "BA wants armor treated as cuttable. FL says the Old Mine and Flooded Mill are lock-release conditions with armor as their only guaranteed reward (per QA F3), so cutting armor removes required dungeon content. Redefine what the small dungeons are for before dropping armor.", "kind": "dispute"},
+    {"raised_by": "feasibility-lead", "versus": "player-psychologist", "own_finding": "F3", "their_finding": "F1", "disagreement": "PP wants the Storm Observatory greybox to double as a teaching sequence. FL says a 2D Phaser prototype cannot validate 3D camera, hitbox reads or dodge frames; onboarding belongs in the step 5 vertical slice, which has no go/no-go criteria.", "kind": "dispute"},
+    {"raised_by": "feasibility-lead", "versus": "narrative-critic", "own_finding": "scope", "their_finding": "F5", "disagreement": "NC wants ability-to-story mapping and the Workshop to survive. FL says per-ability story beats mean cutscenes, animation and dialogue a solo dev cannot afford; payoff should come through existing assets (world fixes, village states). FL accepts that the Workshop being first cut is a real cost of Cut 1.", "kind": "dispute"},
+    {"raised_by": "adversarial-qa", "versus": "player-psychologist", "own_finding": "F3", "their_finding": "F2", "disagreement": "PP treats the lock as working but badly signposted. QA says the lock may not exist for the player, because the Old Mine is reachable near the Storm Observatory in Act 1 or 2; signposting cannot fix a bypassable lock. QA also disputes that undo-ability is vague; the real hole is that 'starting' is undefined.", "kind": "dispute"},
+    {"raised_by": "adversarial-qa", "versus": "systems-designer", "own_finding": "F3", "their_finding": "F3", "disagreement": "QA mostly agrees the lock is a sequencing rule, but notes this undercuts PP's regret framing (identical end state means no regret to design for). QA disputes that the Ferry Relay could undermine the lock: both sites are in Branch B, so the defect is a geography contradiction (QA F2), not a gate leak.", "kind": "dispute"},
+    {"raised_by": "adversarial-qa", "versus": "narrative-critic", "own_finding": "F4", "their_finding": "F5", "disagreement": "Agrees the Workshop is both an emotional beat and first cut, but says the cut is a continuity break, not cosmetic: Flora Phase 1 has the warden 'run the machine' with no other setup. The Workshop is also one of the small dungeons the lock depends on.", "kind": "dispute"},
+    {"raised_by": "business-analyst", "versus": "systems-designer", "own_finding": "F1, F3", "their_finding": "F1", "disagreement": "Agrees the resource gap is real but contests priority: defining economy is cheap paper work and designing one invites more systems onto an over-scoped game. Resolve by cutting or rewriting the Helm buff rather than building an ability-cost economy.", "kind": "dispute"},
+    {"raised_by": "business-analyst", "versus": "narrative-critic", "own_finding": "F3", "their_finding": "F1, F5", "disagreement": "NC wants more story content (warden in every act, named village characters, ability-beat mapping). BA says if friendship is the spine it needs budget; if secondary, NC's BLOCKING is too high. Board must protect one. NC's F5 shows the cost of leaving it open: the Workshop is first cut.", "kind": "dispute"},
+    {"raised_by": "business-analyst", "versus": "player-psychologist", "own_finding": "F3", "their_finding": "F3", "disagreement": "Guidance, a balanced six-order difficulty curve and fixes for abilities with no immediate use add cost. Free order is a luxury feature that barely works (SD F2). BA would lock Act 2 to a recommended order or use soft steering before building guidance.", "kind": "dispute"}
+  ],
+
+  "round2_connections": [
+    {"found_by": "systems-designer", "combines_with": ["feasibility-lead"], "findings_combined": "SD F1 + FL F3", "insight": "The Phaser greybox validates combat feel but has no cost, cooldown, health or damage model, and is then rebuilt in another engine. The throwaway prototype is content-free on the systems that matter; it is only useful if it is where the economy numbers are decided."},
+    {"found_by": "systems-designer", "combines_with": ["business-analyst", "adversarial-qa"], "findings_combined": "SD F1, F4 + BA F3 + QA F3", "insight": "Armor is a half-defined system on the required path: Helm, Body, Arms and Legs buffs modify things that do not exist, and the Old Mine and Flooded Mill guarantee armor rewards on the critical path. It is neither a cuttable extra nor a balanced one."},
+    {"found_by": "systems-designer", "combines_with": ["feasibility-lead"], "findings_combined": "SD F4 + FL F5", "insight": "The 8 to 12 hour estimate rests on dungeon count and order structure that have open holes (branch inner order, Old Mine path, bridge). No playtime estimate is trustworthy until the gating graph is closed."},
+    {"found_by": "narrative-critic", "combines_with": ["adversarial-qa"], "findings_combined": "NC F4 + QA F2", "insight": "The Tide Observatory lowers the river, which is the premise's road-out crisis, so that crisis is resolved only by a Branch B optional-order dungeon in Act 3. The festival has two undeclared payoffs (stag and road) with no ordering."},
+    {"found_by": "narrative-critic", "combines_with": ["feasibility-lead", "systems-designer", "adversarial-qa"], "findings_combined": "NC F5 + FL F1 + SD F5 + QA F4", "insight": "The cut ladder is broken on the story side too: Cut 1 removes the Workshop's warden beat while Flora Phase 1 has the warden run the machine. No cut protects the story, and the warden-friendship beat is the most likely loss in practice."},
+    {"found_by": "narrative-critic", "combines_with": ["systems-designer", "player-psychologist"], "findings_combined": "SD F2 + PP F3 + NC F5", "insight": "Act 2 free order has no mechanical reward (SD), no guidance (PP) and no story logic for any order (NC). The Act 2 reveal must land in all six orders and no section supports that."},
+    {"found_by": "narrative-critic", "combines_with": ["systems-designer"], "findings_combined": "SD F1 + NC F5", "insight": "The Helm buff is the only touch on ability economy, and abilities also lack story-side meaning. Neither mechanical nor narrative role of an ability is defined, so 'the story moves when Rhea can do something new' has no content."},
+    {"found_by": "player-psychologist", "combines_with": ["adversarial-qa"], "findings_combined": "QA F3 + PP F2", "insight": "A player who finds the Old Mine early gets Act 3 body armor with no signposting and makes the branch choice by accident, possibly believing Branch A is already started. Signposting must cover the early-access path as well as the Act 3 gate."},
+    {"found_by": "player-psychologist", "combines_with": ["adversarial-qa"], "findings_combined": "QA F2 + PP F4", "insight": "A player cannot tell whether a ferry route is dead or whether they lack a tool; lowering the river on a hunch could look like a bug. The validator checks reachability, not player understanding, so wayfinding and state feedback need to be validation targets."},
+    {"found_by": "player-psychologist", "combines_with": ["narrative-critic"], "findings_combined": "NC F4 + PP F1", "insight": "The stag is freed in Act 1 with the festival payoff deferred ten dungeons. After the Act 1 boss the player has no stated reason to continue other than the next gate, so the first hour has a motivation gap as well as a teaching gap."},
+    {"found_by": "player-psychologist", "combines_with": ["feasibility-lead"], "findings_combined": "FL F3 + PP F1", "insight": "The greybox is the only planned opening test, runs in a different technology and tests combat feel, not whether a new player can learn five verbs. First-hour risk is not scheduled for testing before engine and art spend."},
+    {"found_by": "feasibility-lead", "combines_with": ["systems-designer"], "findings_combined": "SD F1 + FL F3", "insight": "The only validation step before 3D commitment has neither inputs (no health, damage, cost, cooldown values) nor a carry-over plan, which is worse than either finding alone."},
+    {"found_by": "feasibility-lead", "combines_with": ["adversarial-qa"], "findings_combined": "QA F1 + FL F5", "insight": "The planning tool's softlock validator (step 1) cannot pass until the Stone Observatory loop is fixed, so every later content step builds on a never-validated gating graph."},
+    {"found_by": "feasibility-lead", "combines_with": ["adversarial-qa"], "findings_combined": "QA F5 + FL F4", "insight": "If swapping changes outfit color and ability set and Gust Step is permanent, the rig, shader and animation state machine need conditional logic the Phaser prototype never exercises; a Wind-off-state animation set is a hidden asset cost."},
+    {"found_by": "feasibility-lead", "combines_with": ["business-analyst"], "findings_combined": "BA F5 + FL F3, F4", "insight": "The missing go/no-go gate is the missing piece in the art-order concern: reuse 'to be tested' has no deadline and Rhea's redesign precedes the test, so the result cannot change the redesign."},
+    {"found_by": "adversarial-qa", "combines_with": ["feasibility-lead", "systems-designer"], "findings_combined": "QA F5 + SD F1 + FL F5", "insight": "Without a resource model nobody can define Gust Step's swap behavior, whether Storm Ward persists after a swap, or what 'lower cost' means. The ability-swap rules are a prerequisite for the combat greybox and planning-tool validation."},
+    {"found_by": "adversarial-qa", "combines_with": ["systems-designer", "player-psychologist"], "findings_combined": "QA F1 + SD F2 + PP F3", "insight": "The Stone Observatory is one of the three free-order options. If its entry needs another Act 2 ability the '6 orders' claim is false; if not, nothing explains the bridge fix. Free order is only partly true before balance is considered."},
+    {"found_by": "adversarial-qa", "combines_with": ["business-analyst", "feasibility-lead"], "findings_combined": "BA F1 + FL F2 + QA F4", "insight": "The header's '2 to 3 smaller dungeons' versus the table's 3 hides a risk: if the target of 2 holds, either the branch lock loses a condition or the Workshop story beat goes. Scope number and lock rule cannot both be right."},
+    {"found_by": "business-analyst", "combines_with": ["feasibility-lead"], "findings_combined": "FL F3 + BA F5", "insight": "The greybox proves combat feel in 2D and the engine is picked only after Rhea is redesigned, so the 3D camera, ability-unlock loop and art style are never proven together before art spend. A go/no-go gate should sit between steps 3 and 4."},
+    {"found_by": "business-analyst", "combines_with": ["adversarial-qa"], "findings_combined": "QA F3 + BA F3", "insight": "The Old Mine and Flooded Mill are load-bearing gates with no ability, beast or story reward, not decorative armor containers. Cutting them breaks the lock; they must become real content or the lock must go."},
+    {"found_by": "business-analyst", "combines_with": ["narrative-critic", "systems-designer"], "findings_combined": "NC F3 + SD F3 + BA F3", "insight": "The branch lock costs two dungeons, a signposting requirement, a validation matrix and a story justification, and buys nothing the player can notice. It is a prime candidate to cut or make linear."},
+    {"found_by": "business-analyst", "combines_with": ["player-psychologist"], "findings_combined": "PP F5 + BA F4", "insight": "Seven same-family observatories with one Sentinel rig is a deliberate cost saving, but screenshots and trailers will look the same, so the '3D anime' hook is shown by only a few distinct environments."}
+  ],
+
+  "round2_revisions": [
+    {"reviewer": "systems-designer", "finding_id": "F5", "revision_type": "UPGRADED", "from_severity": "MAJOR", "to_severity": "BLOCKING", "reason": "Bridge component split into a standalone BLOCKING item per QA F1; the cut-3 ambiguity stays MAJOR, confirmed by QA F4, FL F2 and BA F2."},
+    {"reviewer": "systems-designer", "finding_id": "F4", "revision_type": "DOWNGRADED", "from_severity": "MAJOR", "to_severity": "MINOR-to-MAJOR borderline", "reason": "Act 3 verb-density complaint is a pacing opinion without hard numbers; kept MAJOR only for the unsupported 8 to 12 hour claim."},
+    {"reviewer": "systems-designer", "finding_id": "F1", "revision_type": "UNCHANGED", "from_severity": "BLOCKING", "to_severity": "BLOCKING", "reason": "QA F5 independently shows Helm 'duration or cost', Gust Step swap and Storm Ward status depend on an unwritten ability model."},
+    {"reviewer": "narrative-critic", "finding_id": "F2", "revision_type": "PARTIALLY_WITHDRAWN", "from_severity": "MAJOR", "to_severity": "MAJOR", "reason": "Withdraws 'already disclosed' as a defect (Conflict paragraph may be author-facing); keeps 'no stated reveal content' and the 'together' vs Flora overload contradiction."},
+    {"reviewer": "narrative-critic", "finding_id": "F3", "revision_type": "UNCHANGED", "from_severity": "MAJOR", "to_severity": "MAJOR", "reason": "Accepts overlap with SD F3, PP F2, QA F3; folds narrative point (missing emotional cost) into a single joint issue."},
+    {"reviewer": "narrative-critic", "finding_id": "F4", "revision_type": "DOWNGRADED", "from_severity": "MAJOR", "to_severity": "MAJOR", "reason": "Only the 'no clock' sub-point is downgraded to MINOR; finding stays MAJOR on the deferred stag and road payoffs."},
+    {"reviewer": "narrative-critic", "finding_id": "F1", "revision_type": "UNCHANGED", "from_severity": "BLOCKING", "to_severity": "BLOCKING", "reason": "No one disputes the story is the stated spine; BA's treating story as optional makes the finding more important."},
+    {"reviewer": "player-psychologist", "finding_id": "F1", "revision_type": "WIDENED", "from_severity": "MAJOR", "to_severity": "MAJOR", "reason": "Adds the first-hour motivation gap (NC F4) and the greybox's inability to test teaching (FL F3)."},
+    {"reviewer": "player-psychologist", "finding_id": "F4", "revision_type": "UPGRADED", "from_severity": "MAJOR", "to_severity": "BLOCKING", "reason": "Upgrade applies to the Stone Observatory part only (QA F1: hard stop on a free-order path); no hints or landmarks stays MAJOR."},
+    {"reviewer": "player-psychologist", "finding_id": "F3", "revision_type": "NARROWED", "from_severity": "MAJOR", "to_severity": "MAJOR", "reason": "SD F2 shows the first Act 2 boss cannot use any weakness, so reward for order is weaker than claimed; lack of feedback stands."},
+    {"reviewer": "player-psychologist", "finding_id": "F5", "revision_type": "UNCHANGED", "from_severity": "MINOR", "to_severity": "MINOR", "reason": "Not upgraded; FL's ~11 bespoke rigs suggests variety partly mitigates repetition, real risk is cost."},
+    {"reviewer": "feasibility-lead", "finding_id": "F2", "revision_type": "NARROWED", "from_severity": "BLOCKING", "to_severity": "BLOCKING", "reason": "Downgrades the 'still 9 or 8 dungeons' argument; stronger form is that no cut touches art, rig or engine costs and Cut 1 hurts the story."},
+    {"reviewer": "feasibility-lead", "finding_id": "F5", "revision_type": "UPGRADED", "from_severity": "MAJOR", "to_severity": "BLOCKING (Stone Observatory route only)", "reason": "QA's reading shows a hard block that makes step 1's validator unrunnable; broader item stays MAJOR."},
+    {"reviewer": "feasibility-lead", "finding_id": "F1", "revision_type": "UNCHANGED", "from_severity": "BLOCKING", "to_severity": "BLOCKING", "reason": "BA reached same conclusion independently; adds the double-stated scope point. Nothing withdrawn."},
+    {"reviewer": "adversarial-qa", "finding_id": "F3", "revision_type": "UPGRADED", "from_severity": "MAJOR", "to_severity": "BLOCKING", "reason": "Bypassable Act 3 dungeon in Act 1 or 2 breaks the central progression rule and the validator cannot be written until 'starting a branch' is defined."},
+    {"reviewer": "adversarial-qa", "finding_id": "F2", "revision_type": "NARROWED", "from_severity": "MAJOR", "to_severity": "MAJOR", "reason": "Withdraws speculation that a player 'may be stranded'; keeps the geography contradiction and the unanswered question of ferry survival after Tide."},
+    {"reviewer": "business-analyst", "finding_id": "F4", "revision_type": "UPGRADED", "from_severity": "MAJOR", "to_severity": "MAJOR (BLOCKING-adjacent)", "reason": "No other reviewer addresses audience; moderator should treat it as a precondition for resolving other disputes."},
+    {"reviewer": "business-analyst", "finding_id": "F2", "revision_type": "UNCHANGED", "from_severity": "MAJOR", "to_severity": "MAJOR", "reason": "Cut 3 defect confirmed by four reviewers; adds that 3D and double-engine choices should be reconsidered as untouched cost drivers."},
+    {"reviewer": "business-analyst", "finding_id": "F3", "revision_type": "NARROWED", "from_severity": "MAJOR", "to_severity": "MAJOR", "reason": "Pillar 4 / outfit shader rated 'unproven' rather than 'earns its place' per FL F4. Nothing withdrawn."}
+  ],
+
+  "top_issues": [
+    {"rank": 1, "problem": "Scope is sized for a studio, not a solo developer plus a writer, and there is no schedule or budget", "severity": "BLOCKING", "flagged_by": ["business-analyst", "feasibility-lead"], "supported_by": ["feasibility-lead F3/F4", "business-analyst F5"], "xexam_outcome": "SURVIVED", "outcome_note": "Moderator wrote 'SURVIVED INTACT'. Both reviewers reached it independently, none disputed it. BA added no go/no-go gate before 3D art spend; FL tied it to the unvalidated Phaser greybox.", "detail": "10 dungeons, roughly 11 bespoke boss and mini-boss rigs, 2-phase final boss, 3D anime characters and Phaser-then-Unity/Unreal double build, no milestone, duration or budget. Scope stated two ways (header '2 to 3 smaller dungeons' vs table 7 observatories plus 3 small), neither priced."},
+    {"rank": 2, "problem": "Stone Observatory reachability is circular with the Fallen Bridge it rebuilds", "severity": "BLOCKING", "flagged_by": ["adversarial-qa", "systems-designer", "feasibility-lead", "player-psychologist"], "supported_by": [], "xexam_outcome": "STRENGTHENED", "outcome_note": "Began as one BLOCKING finding (QA) plus sub-points; in Round 2 SD, FL and PP upgraded related items to BLOCKING or standalone.", "detail": "Reward 'Rebuilds the Fallen Bridge' and both are in the Southeast; the open question admits nobody knows how Rhea first reaches it. Route is either a hard block or breaks the Act 2 rule. The softlock validator (production step 1) cannot pass."},
+    {"rank": 3, "problem": "The Act 3 branch lock is bypassable, undefined, and not a real choice", "severity": "BLOCKING", "flagged_by": ["adversarial-qa", "systems-designer", "narrative-critic", "player-psychologist"], "supported_by": ["business-analyst (cost connection)"], "xexam_outcome": "STRENGTHENED", "outcome_note": "QA upgraded from MAJOR to BLOCKING in Round 2. Reviewers agree on diagnosis, disagree on fix (see disagreement 2).", "detail": "Old Mine reachable from the Storm Observatory area before the lock applies; 'starting' a branch is undefined; Act 4 requires both branches so only order varies; branch armor from required dungeons contradicts 'None are required'."},
+    {"rank": 4, "problem": "The scope-cut ladder is internally broken", "severity": "MAJOR", "flagged_by": ["systems-designer", "adversarial-qa", "feasibility-lead", "business-analyst"], "supported_by": ["narrative-critic F5 (story side)"], "xexam_outcome": "STRENGTHENED", "outcome_note": "Four reviewers independently found the cut 3 defect; Round 2 added story damage from cut 1 (NC, QA, FL).", "detail": "Cut 3 removes nothing or breaks the 'both Act 3 abilities' gate and Flora fight. Cut 1 removes the Warden's Workshop beat while Flora Phase 1 has the warden run the machine. No cut touches art, rigs or engine rebuild. 'Act structure stays intact' is unchecked."},
+    {"rank": 5, "problem": "No resource, cost or ability model exists, yet several systems depend on one", "severity": "BLOCKING", "severity_note": "BLOCKING per SD; MAJOR where QA and FL treat it as a dependency", "flagged_by": ["systems-designer", "adversarial-qa", "feasibility-lead"], "supported_by": ["feasibility-lead F3 (greybox consequence)"], "xexam_outcome": "SURVIVED", "outcome_note": "Moderator wrote 'SURVIVED, with its priority contested'. QA and FL corroborated it as a prerequisite; BA argued it is cheap paper work, solved by cutting the Helm buff (see disagreement 5).", "detail": "No health, damage, ability cost or duration, or key economy. Helm buff modifies things that do not exist; Gust Step and Storm Ward swap behavior unspecified; Phaser greybox has no numbers to test and is thrown away at the 3D port."}
+  ],
+
+  "unresolved_disagreements": [
+    {"number": 1, "question": "Is the friendship story protected scope or secondary?", "position_a_reviewers": ["narrative-critic"], "position_a": "The GDD names the friendship with the warden as its spine, yet the warden is nameless, appears in two act beats, and the facts her arc depends on are open. Cutting story content makes this more important, not less (NC F1, BLOCKING).", "position_b_reviewers": ["business-analyst"], "position_b": "The friendship and village layer is a second genre on top of the action design with no content budget. Either it is protected and needs budget, or it is secondary and NC's BLOCKING rating is too high.", "other_positions": "", "decision_escalated": "Choose one to protect. NC notes the Warden's Workshop, the only dungeon that pays off the friendship, is also the first cut."},
+    {"number": 2, "question": "How should the Act 3 branch lock be fixed?", "position_a_reviewers": ["systems-designer", "narrative-critic", "player-psychologist"], "position_a": "SD: give the branches an asymmetric consequence (reward timing, difficulty or world state) or drop the lock as a mechanic. NC: fix the story reason first (what the waiting region suffers), then decide whether mechanical differences are needed. PP: a high-stakes choice with no information raises regret; frame it as an explicit route ('A then B') with clear signposting.", "position_b_reviewers": ["adversarial-qa", "business-analyst"], "position_b": "QA: seal the Old Mine bypass and define 'starting' before any time on signposting or reward design. BA: the lock costs two dungeons, a signposting requirement, a validation matrix and a story justification and buys nothing the player can notice; cut it or make it linear.", "other_positions": "Five-way split; grouping into A and B is for display only. See position_a and position_b per reviewer attribution.", "decision_escalated": "Keep the lock as a choice, as a route, or remove it."},
+    {"number": 3, "question": "Are the armor and small dungeons cuttable or load-bearing?", "position_a_reviewers": ["business-analyst"], "position_a": "Optional armor is about 20% of the dungeon count and does not support the core loop, so it is a cut candidate.", "position_b_reviewers": ["feasibility-lead", "adversarial-qa", "player-psychologist", "systems-designer"], "position_b": "The Old Mine and Flooded Mill are the lock-release conditions and their only guaranteed reward is armor, so they sit on the required path. PP adds armor is the only payoff for Act 2 abilities.", "other_positions": "", "decision_escalated": "Redefine what the small dungeons are for before cutting them, or remove the lock they serve."},
+    {"number": 4, "question": "Act 2 free order: add guidance, or constrain it?", "position_a_reviewers": ["player-psychologist"], "position_a": "Free order needs signposting, a balanced six-order difficulty curve and feedback.", "position_b_reviewers": ["business-analyst"], "position_b": "Free order is a luxury feature. Lock a recommended order or use soft steering before building guidance.", "other_positions": "SD: the weakness chain is a structural reward defect (the player holds only Storm Ward), so signposting would only help players find a choice with no payoff.", "decision_escalated": "Keep free order, constrain it, or define the weakness chain so order has a payoff."},
+    {"number": 5, "question": "How much systems design before the greybox?", "position_a_reviewers": ["systems-designer"], "position_a": "The missing resource layer is BLOCKING and the greybox must carry its numbers.", "position_b_reviewers": ["business-analyst"], "position_b": "Economy design invites more systems onto an over-scoped game, so cut the Helm buff instead.", "other_positions": "", "decision_escalated": "Whether to design a resource model or remove the features that assume one."},
+    {"number": 6, "question": "Where should onboarding be tested?", "position_a_reviewers": ["player-psychologist"], "position_a": "The Storm Observatory greybox should test whether new players can learn the five-verb kit.", "position_b_reviewers": ["feasibility-lead"], "position_b": "A 2D Phaser prototype cannot validate a 3D camera, hitbox reads or dodge frames, so onboarding belongs in the step 5 vertical slice, which has no go/no-go criteria.", "other_positions": "", "decision_escalated": "Which build carries the first-hour test."}
+  ],
+
+  "quick_wins": [
+    {"number": 1, "title": "Reconcile the scope statements", "description": "The header says '2 to 3 smaller dungeons' and the table lists 3.", "sources": ["business-analyst F1", "feasibility-lead F1", "adversarial-qa Round 2"]},
+    {"number": 2, "title": "Correct the Ferry Relay description", "description": "The Travel section says 'opposite sides of the map' but the Flooded Mill and Tide Observatory are both in the South lowlands. Also state whether the ferry still works after the Tide Observatory lowers the river.", "sources": ["adversarial-qa F2", "systems-designer F3", "feasibility-lead F5"]},
+    {"number": 3, "title": "Clarify cut 3 and define 'starting' a branch", "description": "Cut 3 currently reads as a no-op or a gate-breaker.", "sources": ["adversarial-qa F3", "adversarial-qa F4", "feasibility-lead F2", "systems-designer F5"]}
+  ],
+
+  "verdict": {
+    "ready_for_production": false,
+    "one_line": "The document is not ready to drive production.",
+    "single_most_important_change": "Close the gating graph (define how Rhea first reaches the Stone Observatory, seal or define the Old Mine path, decide what 'starting' a branch means) and then re-price the scope against it.",
+    "full_text": "The document is not ready to drive production. Two BLOCKING gating defects, the circular Stone Observatory and Fallen Bridge access and the bypassable Act 3 lock, leave the progression graph unverifiable, and the planning tool's softlock validator, which the plan makes step 1, cannot pass. The scope is sized for a studio and has no schedule or go/no-go gate, and the cut list does not reduce the art, rig or engine costs that drive the risk. The single change that matters most is to close the gating graph (define how Rhea first reaches the Stone Observatory, seal or define the Old Mine path, and decide what 'starting' a branch means) and then re-price the scope against it, because every other finding about content volume, validation and cuts is computed on a structure that is not yet settled. BA's point that the document names no target audience should be settled alongside it, since the board cannot rank the story, tutorial and scope disputes without one."
+  },
+
+  "aggregate_counts": {
+    "total_findings": 30,
+    "findings_per_reviewer": {
+      "systems-designer": 5, "narrative-critic": 5, "player-psychologist": 5,
+      "feasibility-lead": 5, "adversarial-qa": 5, "business-analyst": 5
+    },
+    "findings_per_severity": {"BLOCKING": 6, "MAJOR": 23, "MINOR": 1},
+    "round1_blocking_count": 6,
+    "blocking_by_reviewer": {
+      "systems-designer": 1, "narrative-critic": 1, "player-psychologist": 0,
+      "feasibility-lead": 2, "adversarial-qa": 1, "business-analyst": 1
+    },
+    "top_issues_blocking_count": 4,
+    "unresolved_disagreements": 6,
+    "round2_conflicts_total": 17,
+    "round2_connections_total": 22,
+    "round2_revisions_total": 19,
+    "round2_upgrades": 5,
+    "notes": "Counts are of Round 1 as originally written. Round 2 upgrades (QA F3, SD F5 bridge part, PP F4 Stone part, FL F5 Stone part) would raise effective BLOCKING items; these are listed in round2_revisions, not applied to the counts. top_issues_blocking_count counts ranks 1, 2, 3 and 5 as BLOCKING in SYNTHESIS.md."
+  }
+}
