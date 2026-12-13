@@ -25,3 +25,6 @@ StarsongMaiden3D/Plugins/*/Intermediate/
 *.opensdf
 *.sdf
 *.suo
+
+# Archived design drafts (kept locally only)
+docs/archive/
