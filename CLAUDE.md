@@ -6,12 +6,13 @@ Project guidance for Claude.
 
 On every wake for Starsong Maiden, start design lookup with `docs/gdd_index.md`. Open only the section files needed for the assigned task. Never open, search, summarize or load `docs/gdd_full.md` or `docs/archive/`, even for reviews. Treat the indexed sections as authoritative. Use a specific supporting file only when the task requires it. Avoid recursive reads, broad searches and GDD wildcards. If a section is missing, report the gap. Cite the section path in handoffs instead of pasting the design text. These rules override general GDD review guidance.
 
-## Keeping the GDD sections in sync with gdd_full.md
+## Keeping gdd_full.md in sync with the GDD sections
 
-`docs/gdd_full.md` is the source the section files are built from. When it is updated, the section files must be remade from it:
+The section files listed in `docs/gdd_index.md` are the source. `docs/gdd_full.md` is generated from them by `scripts/build_gdd_full.py`. Never edit `gdd_full.md` by hand.
 
-- Regenerate every section file the index points to (`docs/gdd_0N_*.md`) from the matching part of `gdd_full.md`, so the sections match it exactly.
-- If `gdd_full.md` has new sections, add a section file for each and add a row for it to `docs/gdd_index.md`. If a section was removed or renamed, update or remove its file and its index row.
-- Update the revision date line in `docs/gdd_index.md`.
+- Make design changes in the section files.
+- If a section is added, removed or renamed, update its row in `docs/gdd_index.md`. The script reads the section list from the index, in index order.
+- Update the `Revised <date> · <name>` line in `docs/gdd_index.md`. The script copies it into `gdd_full.md`.
+- Run `python scripts/build_gdd_full.py` to regenerate `gdd_full.md`. It verifies that every section matches and exits non-zero if not. `python scripts/build_gdd_full.py --check` verifies without writing.
 
-This sync task is the only exception to the rule above against opening `gdd_full.md`: read it only to do the sync, and only when the user asks for it or says `gdd_full.md` has changed. `docs/archive/` stays off limits.
+None of this needs `gdd_full.md` to be opened, so the rule above against opening it still applies with no exception. `docs/archive/` stays off limits.
